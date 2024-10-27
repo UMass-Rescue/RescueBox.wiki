@@ -1,0 +1,239 @@
+# `rescuebox`
+
+**Usage**:
+
+```console
+$ rescuebox [OPTIONS] COMMAND [ARGS]...
+```
+
+**Options**:
+
+* `--install-completion`: Install completion for the current shell.
+* `--show-completion`: Show completion for the current shell, to copy it or customize the installation.
+* `--help`: Show this message and exit.
+
+**Commands**:
+
+* `docs`
+* `fs`
+* `manage`
+
+## `rescuebox docs`
+
+**Usage**:
+
+```console
+$ rescuebox docs [OPTIONS] COMMAND [ARGS]...
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+**Commands**:
+
+* `ask`: Ask a question against the docs
+* `open`: Open docs in the browser
+
+### `rescuebox docs ask`
+
+Ask a question against the docs
+
+**Usage**:
+
+```console
+$ rescuebox docs ask [OPTIONS] QUESTION
+```
+
+**Arguments**:
+
+* `QUESTION`: Ask a question against the docs  [required]
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `rescuebox docs open`
+
+Open docs in the browser
+
+**Usage**:
+
+```console
+$ rescuebox docs open [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+## `rescuebox fs`
+
+**Usage**:
+
+```console
+$ rescuebox fs [OPTIONS] COMMAND [ARGS]...
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+**Commands**:
+
+* `list-files`: List files in a directory
+* `ls`: List files in a directory
+* `open`: Open a file
+* `open-file`: Open a file
+
+### `rescuebox fs list-files`
+
+List files in a directory
+
+**Usage**:
+
+```console
+$ rescuebox fs list-files [OPTIONS] PATH
+```
+
+**Arguments**:
+
+* `PATH`: The path to list files from  [required]
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `rescuebox fs ls`
+
+List files in a directory
+
+**Usage**:
+
+```console
+$ rescuebox fs ls [OPTIONS] PATH
+```
+
+**Arguments**:
+
+* `PATH`: The path to list files from  [required]
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `rescuebox fs open`
+
+Open a file
+
+**Usage**:
+
+```console
+$ rescuebox fs open [OPTIONS] PATH
+```
+
+**Arguments**:
+
+* `PATH`: The path to open  [required]
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `rescuebox fs open-file`
+
+Open a file
+
+**Usage**:
+
+```console
+$ rescuebox fs open-file [OPTIONS] PATH
+```
+
+**Arguments**:
+
+* `PATH`: The path to open  [required]
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+## `rescuebox manage`
+
+**Usage**:
+
+```console
+$ rescuebox manage [OPTIONS] COMMAND [ARGS]...
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+**Commands**:
+
+* `info`
+* `list-experimental-plugins`
+* `list-plugins`
+* `ollama-check`
+* `ollama-site`
+
+### `rescuebox manage info`
+
+**Usage**:
+
+```console
+$ rescuebox manage info [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `rescuebox manage list-experimental-plugins`
+
+**Usage**:
+
+```console
+$ rescuebox manage list-experimental-plugins [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `rescuebox manage list-plugins`
+
+**Usage**:
+
+```console
+$ rescuebox manage list-plugins [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `rescuebox manage ollama-check`
+
+**Usage**:
+
+```console
+$ rescuebox manage ollama-check [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+### `rescuebox manage ollama-site`
+
+**Usage**:
+
+```console
+$ rescuebox manage ollama-site [OPTIONS]
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
