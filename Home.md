@@ -7,3 +7,11 @@ Documentation is available on the [Wiki](https://github.com/jagath-jaikumar/Resc
 This project is licensed under the MIT License. See the LICENSE file for details.
 
 Special thanks to Brian Levine.
+
+## Contact
+
+Jagath Jai Kumar
+jagath.jaikumar at gmail dotcom
+
+Brian Levine
+brian at cs dot umass dot edu
