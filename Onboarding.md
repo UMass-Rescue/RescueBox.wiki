@@ -14,7 +14,7 @@ Ollama is required to run AI tools. See [Ollama installation guide](https://olla
 Clone the repo:
 
 ```bash
-git clone https://github.com/jagath-jaikumar/RescueBox.git
+git clone https://github.com/UMass-Rescue/RescueBox.git
 ```
 
 Install setup dependencies:
