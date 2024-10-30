@@ -17,6 +17,11 @@ Without docker
 # src/rb-api
 poetry install
 python -m rb.api.main
+
+# or
+
+# /
+./run_server
 ```
 
 In both cases, the API will be available at http://localhost:8000.
