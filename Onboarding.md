@@ -1,5 +1,3 @@
-# Onboarding
-
 Python 3.11+ is required. Poetry and Invoke are used to manage dependencies and tasks.
 
 ```bash

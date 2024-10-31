@@ -1,5 +1,3 @@
-# Documentation
-
 This wiki is a submodule of the RescueBox repository. To update the wiki, run `git submodule update --remote` in the root directory. 
 
 ## Update the wiki
