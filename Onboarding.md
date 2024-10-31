@@ -28,3 +28,17 @@ Run rescuebox:
 ```bash
 rescuebox --help
 ```
+
+Run RescueBox API:
+
+```bash
+./run_server
+```
+
+Run rescuebox-autoui:
+
+```bash
+cd web/rescuebox-autoui
+npm install
+npm build:watch
+```
