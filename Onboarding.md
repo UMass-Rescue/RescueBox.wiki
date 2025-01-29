@@ -38,5 +38,5 @@ Run rescuebox-autoui:
 ```bash
 cd web/rescuebox-autoui
 npm install
-npm build:watch
+npm run build:watch
 ```
