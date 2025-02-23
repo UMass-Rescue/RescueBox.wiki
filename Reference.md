@@ -1,6 +1,6 @@
-** NOT IN USE **
+# NOT IN USE **
 
-# `rescuebox`
+## `rescuebox`
 
 **Usage**:
 
