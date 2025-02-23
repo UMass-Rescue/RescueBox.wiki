@@ -1,3 +1,5 @@
+** NOT IN USE **
+
 # `rescuebox`
 
 **Usage**:
