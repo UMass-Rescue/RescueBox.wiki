@@ -1,7 +1,8 @@
-Python 3.11+ is required. Poetry and Invoke are used to manage dependencies and tasks.
+Python 3.11+ is required. Poetry is used to manage dependencies and tasks.
 
 ```bash
-pip install poetry invoke
+install pre-reqs
+pip install poetry
 ```
 
 Ollama is required to run AI tools. See [Ollama installation guide](https://ollama.com/).
@@ -17,26 +18,20 @@ git clone https://github.com/UMass-Rescue/RescueBox.git
 
 Install setup dependencies:
 ```bash
-# RescueBox/
+# cd RescueBox/
 poetry install
 ```
 
-Run rescuebox:
+Run RescueBox API for use with Desktop UI:
 
 ```bash
-rescuebox --help
-```
-
-Run RescueBox API:
-
-```bash
+# cd RescueBox/
 ./run_server
 ```
 
-Run rescuebox-autoui:
+Run rescuebox-UI : 
 
-```bash
-cd web/rescuebox-autoui
-npm install
-npm run build:watch
-```
+Install RescueBox Desktop [desktop](https://github.com/UMass-Rescue/RescueBox-Desktop/releases/tag/v0.3.10)
+ and  follow  these [screenshots](https://umass-my.sharepoint.com/:b:/g/personal/jaikumar_umass_edu/EZviiTTwHopAmEBeF8MN7xIBn1sywCsH2reEzES_Dl3LEw?e=6R4LnD)
+
+
