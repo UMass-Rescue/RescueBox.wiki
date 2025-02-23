@@ -1,3 +1,5 @@
+# Not In Use
+
 RescueBox is not strict about how web interfaces are built. It is only strict about how the API is implemented. This document is meant to provide some guidance on how to build web interfaces for RescueBox. The recommended approach is to use RescueBox API to serve static assets when running locally. However this is not the only approach and other approaches can be used to interact with the API.
 
 ## AutoUI
