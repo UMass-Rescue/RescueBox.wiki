@@ -44,12 +44,12 @@ src/rb-<plugin-name>/
 In the `main.py` file, add the CLI application code using Typer. 
 
 refer the rb-audio-transcription sample plugin implementation. <br />
-key points : <br />
+### key points : <br />
 a. must implemenent the @app.command functions : API_APPMETDATA , API_ROUTES , and
     task{PLUGIN_SCHEMA_SUFFIX} --there is at least one task_schema and one run_task in a plugin . 
     some plugins have two or more example : upload_images task and find_match task.
 
-b. run_task : specifined in routes must have the corresponding fuction that does the main task in your plugin <br />
+b. run_task : specifined in routes must have the corresponding function that does the main task in your plugin <br />
    eg: function "transribe()" takes the inputs, parameters and returns either the result-text or
        path to ouput folder or output json.<br />
 
@@ -91,16 +91,16 @@ RescueBoxPlugin(rb_audio_transcription_app, "audio", "Audio transcription librar
 
 ## FAQ:
 1 how do I add a new plugin or model server to this repo ? <br />
-  refer to above folder structure and sample plugin "rb-audio-transcription"
+  refer to above "Create a new plugin" , folder structure and sample plugin "rb-audio-transcription" code
 
 2 what are the important todo  items to write a plugin ? <br />
   refer the "key points above" and sample plugin "rb-audio-transcription" 
   [main.py](https://github.com/UMass-Rescue/RescueBox/blob/main/src/rb-audio-transcription/rb_audio_transcription/main.py) <br />
 
   
-3 why are these fucntion calls like app_metadata , routes and task_schema needed ? <br />
-note : these are GET calls to integrate with rescuebox desktop UI.<br />
-for CLI only usecase  call the task fucnction directly in the command line , this is the only thing needed<br />
+3 why are these function calls like app_metadata , routes and task_schema needed ? <br />
+these are GET calls to integrate with rescuebox desktop UI.<br />
+for CLI only use case the task function directly in the command line is the only thing needed<br />
 
 4 how do i know my plugin is ready to work with rescuebox ?<br />
 for CLI only usage make sure [main.py](https://github.com/UMass-Rescue/RescueBox/blob/main/src/rb-audio-transcription/rb_audio_transcription/main.py)  has a function like in sample "rb-audio-transcription" transcribe()  that works <br />
