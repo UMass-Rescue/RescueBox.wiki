@@ -3,7 +3,7 @@
 
 ## `typer`
 clone rescuebox repo. assume poetry is setup ok. <br />
-poetry run typer rb_audio_transcription.main run --help <br /
+poetry run typer rb_audio_transcription.main run --help <br />
 Commands --- <br />
 app_metadata   return app_metadata   <br />                                                                                
 routes         return routes        <br />                                                                                 task_schema    return task schema   <br />                                                                                
