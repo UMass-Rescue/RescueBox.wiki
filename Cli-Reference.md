@@ -5,10 +5,10 @@
 clone rescuebox repo. assume poetry is setup ok. <br />
 poetry run typer rb_audio_transcription.main run --help <br />
 Commands --- <br />
-app_metadata   return app_metadata   <br />
-routes         return routes        <br />
-task_schema    return task schema   <br />
-transcribe     Transcribe audio file <br />
+_app_metadata   return app_metadata   <br />_
+_routes         return routes        <br />_
+_task_schema    return task schema   <br />_
+_transcribe     Transcribe audio file <br />_
 
 poetry run typer rb_audio_transcription.main run routes <br />
 
