@@ -1,5 +1,16 @@
 # NOT IN USE **
 
+
+## `typer`
+poetry run typer rb_audio_transcription.main run --help
+app_metadata   return app_metadata                                                                                   │
+routes         return routes                                                                                         │
+task_schema    return task schema                                                                                    │
+transcribe     Transcribe audio file 
+
+poetry run typer rb_audio_transcription.main run routes
+[{'task_schema': '/audio/task_schema', 'run_task': '/audio/transcribe', 'short_title': 'audio transcribe', 'order': 0}]
+
 ## `rescuebox`
 
 **Usage**:
