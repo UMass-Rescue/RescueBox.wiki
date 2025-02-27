@@ -1,17 +1,18 @@
-# NOT IN USE **
+# IN Progress **
 
 
 ## `typer`
+clone rescuebox repo. assume poetry is setup ok. <br />
 poetry run typer rb_audio_transcription.main run --help
 
-app_metadata   return app_metadata                                                                                   │
-routes         return routes                                                                                         │
-task_schema    return task schema                                                                                    │
-transcribe     Transcribe audio file 
+app_metadata   return app_metadata   <br />                                                                                │
+routes         return routes        <br />                                                                                 │
+task_schema    return task schema   <br />                                                                                 │
+transcribe     Transcribe audio file <br />
 
-poetry run typer rb_audio_transcription.main run routes
+poetry run typer rb_audio_transcription.main run routes <br />
 
-[{'task_schema': '/audio/task_schema', 'run_task': '/audio/transcribe', 'short_title': 'audio transcribe', 'order': 0}]
+[{'task_schema': '/audio/task_schema', 'run_task': '/audio/transcribe', 'short_title': 'audio transcribe', 'order': 0}] <br />
 
 ## `rescuebox`
 
