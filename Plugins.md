@@ -47,10 +47,16 @@ refer the rb-audio-transcription sample plugin implementation. <br />
 ### key points : <br />
 a. GET calls to implement in a plugin. Must implement the following three @app.command() functions : API_APPMETDATA , API_ROUTES, TASK_SCHEMA GET calls for the Desktop UI integration <br />
 
-b. POST calls to implement in a plugin. Must implement the Run Task POST call to run the model operation. this is user defined. there is at least one task_schema and one run task in a plugin. some plugins have two or more run task and task_schema for example: upload_images run task + upload_task_schema and find_match run task + match_task_schema <br />
+b. POST calls to implement in a plugin. <br />
+Must implement the Run Task POST call to run the model operation. this is user defined. <br />
+There is at least one task_schema and one run task in a plugin. <br />
+Some plugins have two or more run task and task_schema for example: <br />
+ upload_images run task + upload_task_schema and <br />
+ find_match run task + match_task_schema <br />
 
-c. run_task POST call specified in routes must have the corresponding function that does the main operation to run the model in your plugin  eg: function "transribe()" takes the inputs, parameters and returns either the result-text or
-       path to ouput folder or output json. <br />
+c. run_task POST call specified in routes must have the corresponding function that does the main operation to run the model in your plugin <br />
+   eg: function "transribe()" takes the inputs, parameters and returns either the result-text or <br />
+       path to output folder or output json. <br />
 
 c. must create a plugin doc "app-info.md" file along side main.py, this is used by UI to show details about your plugin. <br />
 
@@ -61,6 +67,7 @@ e.   API : the Annotated inputs specifies a Depends function validate_inputs() t
 fastapi provided pydantic object validation, namely: given path is valid. the Depends function is used for additional filtering. <br />
 
 f. example of a run task implementation: <br />
+```
 def transcribe(
     inputs: Annotated[
         DirInputs,
@@ -74,6 +81,7 @@ def transcribe(
     ] = None,
 ) -> ResponseBody:
 
+```
 
 See the [Typer documentation](https://typer.tiangolo.com/) for more information. <br />
 See the [Fastapi documentation](https://fastapi.tiangolo.com/) for more information. <br />
