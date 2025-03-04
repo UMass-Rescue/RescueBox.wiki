@@ -47,7 +47,7 @@ refer the rb-audio-transcription sample plugin implementation. <br />
 
 ### key points : <br />
 
-a. GET calls to implement in a plugin. 
+a. GET calls to implement in a plugin. <br />
 Must implement the following **three @app.command() functions** : API_APPMETDATA , API_ROUTES, TASK_SCHEMA GET calls for the Desktop UI integration <br />
 
 b. POST calls to implement in a plugin. <br />
@@ -107,6 +107,12 @@ from rb_audio_transcription.main import app as rb_audio_transcription_app
 RescueBoxPlugin(rb_audio_transcription_app, "audio", "Audio transcription library"),
 ```
 ## Add tests for your plugin, refer audio plugin tests folder
+```
+refer [test.py](https://github.com/UMass-Rescue/RescueBox/blob/main/src/rb-audio-transcription/tests/test_main.py)
+from typer.testing import CliRunner
+from fastapi.testclient import TestClient
+using these features implement calls to the 4 plugin functions. Add positive and negative tests.
+```
 
 ## FAQ:
 1 how do I add a new plugin or model server to this repo ? <br />
