@@ -26,10 +26,10 @@ poetry run typer rb_audio_transcription.main run routes <br />
 $ poetry run pyinstaller rescuebox.spec
 ```
 
-**Usage**:
+**Usage on windows**:
 
 ```console
-$ dist\rescuebox\**rescuebox.exe** audio --help
+> dist\rescuebox\rescuebox.exe audio --help
 ```
 
 * `app_metadata`:   return app_metadata
@@ -38,12 +38,12 @@ $ dist\rescuebox\**rescuebox.exe** audio --help
 * `transcribe`      Transcribe audio file from given folder
 
 ```console
-$ cd dist\rescuebox
-$ rescuebox.exe audio app_metadata
+> cd dist\rescuebox
+> rescuebox.exe audio app_metadata
 ```
 ```console
-$ cd dist\rescuebox\
-$ rescuebox.exe audio transcribe src\\rb-audio-transcription\\tests
+> cd dist\rescuebox
+> rescuebox.exe audio transcribe src\rb-audio-transcription\tests
 ```
 
 **Detailed Usage of rescuebox.exe**:
