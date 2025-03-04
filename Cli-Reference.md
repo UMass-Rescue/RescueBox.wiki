@@ -1,9 +1,11 @@
 # IN Progress **
 
 
-## `typer`
+## `typer cli`
 clone rescuebox repo. assume poetry is setup ok. <br />
+
 poetry run typer rb_audio_transcription.main run --help <br />
+
 Commands --- <br />
 _app_metadata   return app_metadata   <br />_
 _routes         return routes        <br />_
