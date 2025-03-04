@@ -106,14 +106,14 @@ from rb_audio_transcription.main import app as rb_audio_transcription_app
 ## Add plugin app, cli name, and Full App name
 RescueBoxPlugin(rb_audio_transcription_app, "audio", "Audio transcription library"),
 ```
-## Add tests for your plugin, refer audio plugin tests folder
+## Add tests for your plugin, refer sample audio plugin tests
 
-refer [test.py](https://github.com/UMass-Rescue/RescueBox/blob/main/src/rb-audio-transcription/tests/test_main.py) <br />
-```
-from typer.testing import CliRunner
-from fastapi.testclient import TestClient 
-using these package features implement calls to the 4 plugin functions. Add positive and negative tests.
-```
+[test.py](https://github.com/UMass-Rescue/RescueBox/blob/main/src/rb-audio-transcription/tests/test_main.py) <br />
+
+from typer.testing import CliRunner <br />
+from fastapi.testclient import TestClient <br />
+using these package features implement calls to the 4 plugin functions. Add positive and negative tests. <br />
+
 
 ## FAQ:
 1 how do I add a new plugin or model server to this repo ? <br />
