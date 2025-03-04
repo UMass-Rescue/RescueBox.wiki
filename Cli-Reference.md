@@ -17,6 +17,9 @@ poetry run typer rb_audio_transcription.main run routes <br />
 [{'task_schema': '/audio/task_schema', 'run_task': '/audio/transcribe', 'short_title': 'audio transcribe', 'order': 0}] <br />
 
 ## `rescuebox`
+Build exe `poetry run pyinstaller rescuebox.spec`
+`dist\rescuebox\rescuebox.exe --help`
+`dist\rescuebox\rescuebox.exe audio app_metadata` , should return dict of plugin metadata
 
 **Usage**:
 
