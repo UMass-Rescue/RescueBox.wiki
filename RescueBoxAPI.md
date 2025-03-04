@@ -1,4 +1,4 @@
-# Not in Use
+# Fastapi tests
 
 This is a FastAPI application that provides a set of endpoints for the RescueBox project by converting the existing CLI commands into REST API endpoints.
 
