@@ -16,20 +16,27 @@ poetry run typer rb_audio_transcription.main run routes <br />
 
 [{'task_schema': '/audio/task_schema', 'run_task': '/audio/transcribe', 'short_title': 'audio transcribe', 'order': 0}] <br />
 
-## `rescuebox`
+## `rescuebox exe quick start`
 
-**Build exe**
- `poetry run pyinstaller rescuebox.spec`
+**Build exe**:
 
-** Usage **
+`poetry run pyinstaller rescuebox.spec`
+
+**Usage**:
+
 `dist\rescuebox\rescuebox.exe audio --help`
+
+* `app_metadata`:   return app_metadata
+* `routes`:         return routes
+* `task_schema`     return task schema 
+* `transcribe`      Transcribe audio file from given folder
 
 `dist\rescuebox\rescuebox.exe audio app_metadata` : should return dict of plugin metadata
 
 `dist\rescuebox\rescuebox.exe audio transcribe src\rb-audio-transcription\tests` : transcribe files in folder
 
 
-**Usage**:
+**Detailed Usage**:
 
 ```console
 $ rescuebox [OPTIONS] COMMAND [ARGS]...
