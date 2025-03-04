@@ -38,10 +38,12 @@ $ dist\rescuebox\**rescuebox.exe** audio --help
 * `transcribe`      Transcribe audio file from given folder
 
 ```console
-$ dist\rescuebox\**rescuebox.exe audio app_metadata** : should return dict of plugin metadata
+$ cd dist\rescuebox
+$ rescuebox.exe audio app_metadata
 ```
 ```console
-$ dist\rescuebox\**rescuebox.exe audio transcribe src\rb-audio-transcription\tests** : transcribe files in folder
+$ cd dist\rescuebox\
+$ rescuebox.exe audio transcribe src\\rb-audio-transcription\\tests
 ```
 
 **Detailed Usage of rescuebox.exe**:
