@@ -44,27 +44,30 @@ src/rb-<plugin-name>/
 In the `main.py` file, add the CLI application code using Typer. 
 
 refer the rb-audio-transcription sample plugin implementation. <br />
+
 ### key points : <br />
-a. GET calls to implement in a plugin. Must implement the following three @app.command() functions : API_APPMETDATA , API_ROUTES, TASK_SCHEMA GET calls for the Desktop UI integration <br />
+
+a. GET calls to implement in a plugin. 
+Must implement the following **three @app.command() functions** : API_APPMETDATA , API_ROUTES, TASK_SCHEMA GET calls for the Desktop UI integration <br />
 
 b. POST calls to implement in a plugin. <br />
-Must implement the Run Task POST call to run the model operation. this is user defined. <br />
+Must implement the **Run Task** POST call to run the model operation. **this is user defined**. <br />
 There is at least one task_schema and one run task in a plugin. <br />
 Some plugins have two or more run task and task_schema for example: <br />
  upload_images run task + upload_task_schema and <br />
  find_match run task + match_task_schema <br />
 
 c. run_task POST call specified in routes must have the corresponding function that does the main operation to run the model in your plugin <br />
-   eg: function "transribe()" takes the inputs, parameters and returns either the result-text or <br />
-       path to output folder or output json. <br />
+   eg: function "transribe()" takes the inputs & parameters and returns either the result-text  <br />
 
-c. must create a plugin doc "app-info.md" file along side main.py, this is used by UI to show details about your plugin. <br />
+
+c. must create a plugin doc "app-info.md" file along side main.py, this is used by UI to show details about the plugin. <br />
 
       
-d.   CLI : the inputs typer.Argument provides a callback cli_inputs_parser() function that helps validate string input is valid plus it converts strings to pydantic objects. <br />
+d.   CLI : the inputs typer.Argument  callback **cli_inputs_parser()** function that converts strings to pydantic objects. <br />
 
-e.   API : the Annotated inputs specifies a Depends function validate_inputs() to check if dir has valid files.
-fastapi provided pydantic object validation, namely: given path is valid. the Depends function is used for additional filtering. <br />
+e.   API : the Annotated inputs specifies a Depends function **validate_inputs()** to check if dir has valid files.
+ Note: fastapi provided pydantic object validation, namely: given path is valid. the Depends function is used for additional filtering. <br />
 
 f. example of a run task implementation: <br />
 ```
@@ -87,7 +90,7 @@ See the [Typer documentation](https://typer.tiangolo.com/) for more information.
 See the [Fastapi documentation](https://fastapi.tiangolo.com/) for more information. <br />
 See FAQ.  <br />
 
-## Add a new command to the root level RescueBox CLI
+## Add a new command to the root level RescueBox poetry configuration:
 
 Add the plugin package to the `pyproject.toml` file in the root `RescueBox` directory.
 
@@ -100,9 +103,10 @@ Add the plugin package to the main CLI application in `rescuebox/plugins/__init_
 ```python
 from rb_audio_transcription.main import app as rb_audio_transcription_app 
 
-# Add plugin app, cli name, and Full App name
+## Add plugin app, cli name, and Full App name
 RescueBoxPlugin(rb_audio_transcription_app, "audio", "Audio transcription library"),
 ```
+## Add tests for your plugin, refer audio plugin tests folder
 
 ## FAQ:
 1 how do I add a new plugin or model server to this repo ? <br />
