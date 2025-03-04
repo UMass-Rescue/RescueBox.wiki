@@ -46,7 +46,7 @@ $ poetry run pyinstaller rescuebox.spec
 > rescuebox.exe audio transcribe src\rb-audio-transcription\tests
 ```
 
-**Detailed Usage of rescuebox.exe**:
+**Detailed Usage of rescuebox on mac/linux**:
 
 ```console
 $ rescuebox [OPTIONS] COMMAND [ARGS]...
