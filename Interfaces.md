@@ -1,0 +1,33 @@
+# Not In Use
+
+# RescueBox is a set of tools for law enforcement to assist with investigations.  A set of plugins implement a cli and a rest api to interface.
+
+### Running locally
+
+See the RescueBox API [README](./RescueBoxAPI.md) for instructions on how to run the API locally. 
+
+```
+# /
+./run_server
+```
+
+Then visit `http://localhost:8000/` to interact with the Rest-Interface.
+
+### Building the static assets
+
+AutoUI uses [Vite](https://vitejs.dev/) to build the static assets. To build the assets, run:
+
+```
+# /web/rescuebox-autoui
+npm run build
+```
+
+or
+
+```
+# /web/rescuebox-autoui
+npm run build:watch
+```
+
+The built assets will be in `src/rb-api/rb/api/static/index`. They are then served by the API static file server.
+
