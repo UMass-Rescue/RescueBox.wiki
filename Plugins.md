@@ -1,4 +1,7 @@
-Plugins are tools that can be added to RescueBox to extend its functionality. Each plugin is a Python package that can be installed using `poetry`. 
+Plugins are utilities that can be added to RescueBox to extend its functionality. 
+Each plugin is a Python package that can be installed using `poetry`.
+Plugins can be developed using the fastapi framework and are typically installed via poetry.
+
 See [Typer](https://typer.tiangolo.com/) for more information.
 
 To create a new plugin, use the following steps:
