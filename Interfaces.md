@@ -1,9 +1,9 @@
 # In Progress
 
-### RescueBox is a set of tools for law enforcement to assist with investigations.  
-### RescueBox tools are a set of plugins that implement a cli and a rest api to interface.
+#### RescueBox is a set of tools for law enforcement to assist with investigations.  
+#### RescueBox tools are a set of plugins that implement a cli and a rest api to interface.
 
-### Running locally
+#### Running locally
 
 See the RescueBox API [README](./RescueBoxAPI.md) for instructions on how to run the API locally. 
 
