@@ -31,7 +31,7 @@ Run RescueBox API for use with Desktop UI:
 
 Run rescuebox-UI : 
 
-Install RescueBox Desktop [desktop](https://github.com/UMass-Rescue/RescueBox-Desktop/releases/tag/v0.3.10)
- and  follow  these [screenshots](https://umass-my.sharepoint.com/:b:/g/personal/jaikumar_umass_edu/EZviiTTwHopAmEBeF8MN7xIBn1sywCsH2reEzES_Dl3LEw?e=6R4LnD)
+Install RescueBox Desktop [desktop](https://github.com/UMass-Rescue/RescueBox/tree/main/RescueBox-Desktop)
+ and  follow the readme to start the Desktop. refer  these [screenshots](https://umass-my.sharepoint.com/:b:/g/personal/jaikumar_umass_edu/EZviiTTwHopAmEBeF8MN7xIBn1sywCsH2reEzES_Dl3LEw?e=6R4LnD)
 
 
