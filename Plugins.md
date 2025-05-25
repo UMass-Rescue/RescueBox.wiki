@@ -152,7 +152,7 @@ for API refer the "rb-audio-transcription" [tests](https://github.com/UMass-Resc
 
 5 how do i test with rescuebox desktop UI ?
   Install [desktop](https://github.com/UMass-Rescue/RescueBox/tree/main/RescueBox-Desktop) 
- and  refer to these [screenshots]()
+ and follow the README.md. refer to these [screenshots](https://umass-my.sharepoint.com/:b:/r/personal/jaikumar_umass_edu/Documents/rescuebox-2.0.pdf?csf=1&web=1&e=gkSZz0)
 
 
 ### Not currently implemented: <br />
