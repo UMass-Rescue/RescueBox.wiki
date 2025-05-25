@@ -48,45 +48,57 @@ In the `main.py` file, add the CLI application code using Typer.
 
 refer the rb-audio-transcription sample plugin implementation. <br />
 
-### key points : <br />
+### Create a new plugin : <br />
 
-a. GET calls to implement in a plugin. <br />
-Must implement the following **three @app.command() functions** : API_APPMETDATA , API_ROUTES, TASK_SCHEMA GET calls for the Desktop UI integration <br />
+Add APP_NAME=`your-app-name` to the server file. Example: `APP_NAME = "audio"`. <br />
+* instantiate the MLService for this plugin , plugin must call add_app_metadata() and add_ml_service()
 
-b. POST calls to implement in a plugin. <br />
-Must implement the **Run Task** POST call to run the model operation. **this is user defined**. <br />
-There is at least one task_schema and one run task in a plugin. <br />
-Some plugins have two or more run task and task_schema for example: <br />
- upload_images run task + upload_task_schema and <br />
- find_match run task + match_task_schema <br />
-
-c. run_task POST call specified in routes must have the corresponding function that does the main operation to run the model in your plugin <br />
-   eg: function "transribe()" takes the inputs & parameters and returns either the result-text  <br />
+ml_service = MLService(APP_NAME)
 
 
-c. must create a plugin doc "app-info.md" file along side main.py, this is used by UI to show details about the plugin. <br />
+* Define new functions:
+    * ml_service.add_app_metadata() , pass in dict of plugin metadata : author, name ,plugin_name, version, info
+     must create a plugin doc "app-info.md" along side main.py and pass as "info" , this is used by UI to show details about the plugin. <br />
 
-      
-d.   CLI : the inputs typer.Argument  callback **cli_inputs_parser()** function that converts strings to pydantic objects. <br />
+    * inputs_cli_parser - takes in a list of arguments (passing in through the cli) and returns the input (first parameter to your ML function) to the ML function.
 
-e.   API : the Annotated inputs specifies a Depends function **validate_inputs()** to check if dir has valid files.
- Note: fastapi provided pydantic object validation, namely: given path is valid. the Depends function is used for additional filtering. <br />
+    * parameters_cli_parser (OPTIONAL - only if you have parameters to your ML function) - takes in a list of arguments (passing in through the cli) and returns the parameters (second parameter to your ML function) to the ML function.
+    * There is at least one task_schema and one run task in a plugin. <br />
+    * task_schema_func - returns a TaskSchema object. this is a list of inputs and optional parameters. Each input is a pydantic model object defined in models.py : like a file , text or directory.
+     output path to a directory or file-name is also an input . 
+
+    * ml_function - the plugin method will process the inputs, write the outputs and return a ResponseBody.
+
+    * the inputs to this task is a TypedDict composed of Dir or File or Text pydantic objects , consider a filter class to help validate the inputs are expected , example given directory has mp3 file types.
+
+   * ml_service.add_ml_service() will define the functions for this plugin. if there is more than one set of tasks , define order to sequence the workflow for each task.
+
 
 f. example of a run task implementation: <br />
 ```
-def transcribe(
-    inputs: Annotated[
-        DirInputs,
-        typer.Argument(parser=cli_inputs_parser, help="input directory path"),
-        Body(embed=True), Depends(validate_inputs)
-    ],
-    parameters: Annotated[
-        FileParameters,
-        typer.Argument(parser=cli_params_parser, help="input params range and value "),
-        Body(embed=True),
-    ] = None,
-) -> ResponseBody:
+server.add_app_metadata(
+    name="Image DeepFake Detector",
+    author="UMass Rescue",
+    version="2.0.0",
+    info=app_info,
+    plugin_name=APP_NAME,
+)
 
+server.add_ml_service(
+    rule="/predict",
+    ml_function=give_prediction,
+    inputs_cli_parser=typer.Argument(
+        parser=cli_parser,
+        help="Provide the input dataset directory and output file path.",
+    ),
+    parameters_cli_parser=typer.Argument(
+        parser=param_parser,
+        help="Comma-separated list of models to use (e.g., 'xx_model.onnx').",
+    ),
+    short_title="DeepFake Detection",
+    order=0,
+    task_schema_func=create_transform_case_task_schema,
+)
 ```
 
 See the [Typer documentation](https://typer.tiangolo.com/) for more information. <br />
@@ -120,28 +132,27 @@ using these package features implement calls to the 4 plugin functions. Add posi
 
 ## FAQ:
 1 how do I add a new plugin or model server to this repo ? <br />
-  refer to above "Create a new plugin" , folder structure and sample plugin "rb-audio-transcription" code
+  refer to above "Create a new plugin" , folder structure and sample plugin "audio-transcription" source code
 
 2 what are the important todo  items to write a plugin ? <br />
-  refer the "key points above" and sample plugin "rb-audio-transcription" 
+  refer the "Create a new plugin" steps and sample plugin "rb-audio-transcription" 
   [main.py](https://github.com/UMass-Rescue/RescueBox/blob/main/src/rb-audio-transcription/rb_audio_transcription/main.py) <br />
 
   
-3 why are these function calls like app_metadata , routes and task_schema needed ? <br />
+3 why are these function calls like app_metadata and task_schema needed ? <br />
 these are GET calls to integrate with rescuebox desktop UI.<br />
-for CLI only use case the task function directly in the command line is the only thing needed<br />
 
 4 how do i know my plugin is ready to work with rescuebox ?<br />
 for CLI only usage make sure [main.py](https://github.com/UMass-Rescue/RescueBox/blob/main/src/rb-audio-transcription/rb_audio_transcription/main.py)  has a function like in sample "rb-audio-transcription" transcribe()  that works <br />
 
-for API refer the "rb-audio-transcription" [tests](https://github.com/UMass-Rescue/RescueBox/tree/main/src/rb-audio-transcription/tests) . All 4 of the main.py functions must PASS. <br />
+for API refer the "rb-audio-transcription" [tests](https://github.com/UMass-Rescue/RescueBox/tree/main/src/rb-audio-transcription/tests) . All of the main.py test functions must PASS. <br />
 
 4 what is Onboarding instructions for ?
  to start a standalone fastapi server on port 8000, and test rest-calls with either desktop client or curl
 
 5 how do i test with rescuebox desktop UI ?
-  Install [desktop](https://github.com/UMass-Rescue/RescueBox-Desktop/releases/tag/v0.3.10) 
- and  refer to these [screenshots](https://umass-my.sharepoint.com/:b:/g/personal/jaikumar_umass_edu/EZviiTTwHopAmEBeF8MN7xIBn1sywCsH2reEzES_Dl3LEw?e=6R4LnD)
+  Install [desktop](https://github.com/UMass-Rescue/RescueBox/tree/main/RescueBox-Desktop) 
+ and  refer to these [screenshots]()
 
 
 ### Not currently implemented: <br />
