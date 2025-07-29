@@ -5,7 +5,8 @@
 
 #### Running locally
 
-See the RescueBox API [README](./RescueBoxAPI.md) for instructions on how to run the API locally. 
+See the RescueBox [README_EXE](./README_EXE.txt) for instructions on how to build the backend fastapi server. 
+
 
 ```
 # /
