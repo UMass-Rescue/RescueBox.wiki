@@ -5,15 +5,17 @@ Plugins are utilities that can be added to RescueBox to extend its functionality
 
 # How to Create a RescueBox Plugin
 
-This guide provides a step-by-step walkthrough of how to create a new plugin for the RescueBox application. We will use the `audio-transcription` and `deepfake-detection` plugins as reference examples.
+This guide provides a step-by-step walkthrough of how to create a new plugin for the RescueBox application. 
+Use the simple `audio-transcription` and more complex `deepfake-detection` plugins as reference examples.
 
 ## 1. Project Setup
 
-First, you need to set up the basic structure for your new plugin. Each plugin is a self-contained Python project.
+First, set up the basic structure for your new plugin. Each plugin is a self-contained Python project.
 
 ### 1.1. Directory Structure
 
-For simple plugins, a flat structure may be sufficient. However, for more complex plugins, we recommend a more organized structure, as seen in the `face-detection-recognition` plugin. This structure separates the different components of the plugin, making it easier to maintain and scale.
+For simple plugins, a flat structure may be sufficient. However, for more complex plugins, recommend a more organized structure, as seen in the `face-detection-recognition` plugin. 
+This structure separates the different components of the plugin, making it easier to maintain.
 
 ```
 my-new-plugin/
@@ -31,16 +33,16 @@ my-new-plugin/
 ```
 
 *   **`pyproject.toml`**: Defines the project metadata, dependencies, and scripts.
-*   **`my_new_plugin/main.py`**: The main entry point for your plugin. It should be responsible for initializing the `MLService`, adding metadata, and defining the `typer` app.
-*   **`my_new_plugin/app-info.md`**: A markdown file containing the description of your plugin.
-*   **`my_new_plugin/models.py`**: Contains the Pydantic models for your plugin's onnx models.
-*   **`my_new_plugin/utils.py`**: Contains any utility functions used by your plugin.
+*   **`my_new_plugin/main.py`**: The main entry point for the plugin. It should be responsible for initializing the `MLService`, adding metadata, and defining the `typer` app.
+*   **`my_new_plugin/app-info.md`**: A markdown file containing the description of the plugin.
+*   **`my_new_plugin/models.py`**: Contains the Pydantic models for the plugin's onnx models.
+*   **`my_new_plugin/utils.py`**: Contains any utility functions used by the plugin.
 *   **`my_new_plugin/resources/`**: A directory for any additional resources, such as templates, config or other data files.
-*   **`tests/test_main.py`**: This file will contain the tests for your plugin.
+*   **`tests/test_main.py`**: This file will contain the tests for the plugin.
 
 ### 1.2. `pyproject.toml`
 
-Your `pyproject.toml` file should define the name of your plugin, its version, and any dependencies it requires. Here is an example:
+`pyproject.toml` file should define the name of the plugin, its version, and any dependencies it requires. Here is an example:
 
 ```toml
 [tool.poetry]
@@ -93,7 +95,7 @@ ml_service = MLService(APP_NAME)
 
 ### 2.3. Add App Metadata
 
-Next, add metadata to your plugin. It is a best practice to load the plugin's description from the `app-info.md` file. This keeps the plugin's documentation separate from the code.
+Next, add metadata to the plugin. It is a best practice to load the plugin's description from the `app-info.md` file. This keeps the plugin's documentation separate from the code.
 
 ```python
 from pathlib import Path
@@ -113,7 +115,8 @@ ml_service.add_app_metadata(
 
 ### 2.4. Define Input and Output Models
 
-Using Pydantic models from `rb.api.models`, define the data structures for your plugin's inputs and outputs in your `models.py` file. This is crucial for data validation and for the frontend to generate the correct UI elements.
+Using Pydantic models from `rb.api.models`, define the data structures for the plugin's inputs and outputs in the `models.py` file. 
+This is crucial for data validation and for the frontend to generate the correct UI elements.
 
 ```python
 from typing import TypedDict
@@ -146,7 +149,7 @@ class AudioDirectory(FileFilterDirectory):
 
 ### 2.6. Create a Task Schema with Parameters
 
-The `TaskSchema` defines the inputs and parameters for your ML task. This schema is used by the frontend to dynamically generate the UI. You can add parameters to your task by creating a `ParameterSchema` and adding it to the `parameters` list in the `TaskSchema`.
+The `TaskSchema` defines the inputs and parameters for the ML task. This schema is used by the frontend to dynamically generate the UI. You can add parameters to the task by creating a `ParameterSchema` and adding it to the `parameters` list in the `TaskSchema`.
 
 ```python
 from rb.api.models import (
@@ -180,7 +183,8 @@ def create_task_schema() -> TaskSchema:
 
 ### 2.7. Implement the Core Logic
 
-Now, write the main function that performs the core task of your plugin. This function should take the input model and the parameters model as arguments and return a `ResponseBody` object.
+Now, write the main function that performs the core task of the plugin. 
+This function should take the input model and the parameters model as arguments and return a `ResponseBody` object.
 
 ```python
 from typing import TypedDict
@@ -193,13 +197,13 @@ class MyPluginParameters(TypedDict):
     my_parameter: str
 
 def my_plugin_function(inputs: MyPluginInputs, parameters: MyPluginParameters) -> ResponseBody:
-    # Your plugin logic here
+    # The plugin logic here
     return ResponseBody(root=TextResponse(value="Hello World!"))
 ```
 
 ### 2.8. Create a CLI Parser
 
-To make your plugin accessible from the command line, you need to create a parser that converts the CLI arguments into the Pydantic input and parameter models you defined.
+To make the plugin accessible from the command line, you need to create a parser that converts the CLI arguments into the Pydantic input and parameter models you defined.
 
 ```python
 import typer
@@ -213,7 +217,7 @@ def params_cli_parser(my_parameter: str) -> MyPluginParameters:
 
 ### 2.9. Add the ML Service
 
-Finally, use the `add_ml_service` decorator to tie everything together. This will create the `typer` command and the API endpoint for your plugin.
+Finally, use the `add_ml_service` decorator to tie everything together. This will create the `typer` command and the API endpoint for the plugin.
 
 ```python
 ml_service.add_ml_service(
@@ -233,7 +237,7 @@ Plugins can expose multiple tasks, each with its own `task_schema` and endpoint.
 
 ### 2.11. Expose the `typer` App
 
-At the end of your `main.py` file, expose the `typer` app from the `ml_service` instance:
+At the end of the `main.py` file, expose the `typer` app from the `ml_service` instance:
 
 ```python
 app = ml_service.app
@@ -241,7 +245,7 @@ app = ml_service.app
 
 ## 3. Plugin Registration
 
-To make your plugin visible to the RescueBox application, you need to register it in `rescuebox/plugins/__init__.py`. Import your plugin's `typer` app and add it to the `plugins` list.
+To make the plugin visible to the RescueBox application, you need to register it in `rescuebox/plugins/__init__.py`. Import the plugin's `typer` app and add it to the `plugins` list.
 
 ```python
 # rescuebox/plugins/__init__.py
@@ -256,13 +260,13 @@ plugins: list[RescueBoxPlugin] = [
 ]
 ```
 
-## 4. Testing Your Plugin
+## 4. Testing the Plugin
 
-Testing is a crucial part of the plugin development process. The `rb.lib.common_tests.RBAppTest` class provides a convenient way to test your plugin's CLI commands and API endpoints.
+Testing is a crucial part of the plugin development process. The `rb.lib.common_tests.RBAppTest` class provides a convenient way to test the plugin's CLI commands and API endpoints.
 
 ### 4.1. Test Class Setup
 
-In your `tests/test_main.py` file, create a test class that inherits from `RBAppTest`:
+In `tests/test_main.py` file, create a test class that inherits from `RBAppTest`:
 
 ```python
 from rb.lib.common_tests import RBAppTest
@@ -290,7 +294,8 @@ class TestMyNewPlugin(RBAppTest):
 
 ### 4.2. Writing Tests
 
-You can now write tests for your plugin's CLI commands and API endpoints. The `RBAppTest` class provides a `runner` for testing CLI commands and a `client` for testing API endpoints.
+You can now write tests for the plugin's CLI commands and API endpoints. 
+The `RBAppTest` class provides a `runner` for testing CLI commands and a `client` for testing API endpoints.
 
 Here are some examples from the `audio-transcription` plugin's tests:
 
@@ -300,7 +305,7 @@ Here are some examples from the `audio-transcription` plugin's tests:
 def test_cli_command(self, caplog):
     with caplog.at_level("INFO"):
         api_path = f"/{APP_NAME}/my-task"
-        full_path = ... # Path to your test data
+        full_path = ... # Path to test data
         result = self.runner.invoke(cli_app, [api_path, str(full_path)])
         assert result.exit_code == 0
         # Add assertions to check the output
@@ -311,7 +316,7 @@ def test_cli_command(self, caplog):
 ```python
 def test_api_command(self):
     api_path = f"/{APP_NAME}/my-task"
-    full_path = ... # Path to your test data
+    full_path = ... # Path to test data
     input_json = {
         "inputs": {
             "input_dir": {
@@ -346,7 +351,7 @@ def test_negative_api_transcribe_command(self):
     assert resp and "No file extensions matching" in resp["detail"]["error"]
 ```
 
-By writing comprehensive tests, you can ensure that your plugin is working correctly and is well-integrated into the RescueBox ecosystem.
+By writing comprehensive tests, you can ensure that the plugin is working correctly and is well-integrated into the RescueBox ecosystem.
 
 ## 5. Advanced Plugin Development
 
@@ -354,7 +359,7 @@ For more complex plugins, you may need to consider the following topics.
 
 ### 5.1. Resource Management
 
-If your plugin requires additional resources, such as pre-trained models or templates, you should package them within the `resources` directory. You can then access these resources from your plugin's code using the `pathlib` module.
+If the plugin requires additional resources, such as pre-trained models or templates, you should package them within the `resources` directory. You can then access these resources from the plugin's code using the `pathlib` module.
 
 ```python
 from pathlib import Path
@@ -372,15 +377,15 @@ For plugins with complex logic, it is a good practice to include additional docu
 
 ### 5.4. Using ONNX Models
 
-Many of the plugins in RescueBox use ONNX models for machine learning tasks. ONNX is an open format for representing machine learning models, and it allows you to use models from different frameworks in your plugin.
+Many of the plugins in RescueBox use ONNX models for machine learning tasks. ONNX is an open format for representing machine learning models, and it allows you to use models from different frameworks in the plugin.
 
 #### Creating an ONNX Model
 
 If you have a model in a different format, such as PyTorch or TensorFlow, you will need to convert it to ONNX. The process for doing this will vary depending on the original framework, but there are many resources available online to guide you. The `deepfake-detection` plugin, for example, provides a detailed guide on how to convert a PyTorch model to ONNX in its documentation.
 
-#### Using an ONNX Model in Your Plugin
+#### Using an ONNX Model in the Plugin
 
-Once you have an ONNX model, you can use it in your plugin with the `onnxruntime` library. Here is an example from the `deepfake-detection` plugin of how to load and use an ONNX model:
+Once you have an ONNX model, you can use it in the plugin with the `onnxruntime` library. Here is an example from the `deepfake-detection` plugin of how to load and use an ONNX model:
 
 ```python
 import onnxruntime as ort
