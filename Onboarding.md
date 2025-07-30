@@ -6,7 +6,7 @@ pip install poetry
 ```
 
 Ollama is required to run AI tools. See [Ollama installation guide](https://ollama.com/).
-
+Some of the plugns have pre-reqs like UFDR-Mounter needs Winfsp installed.
 
 ## Setup
 
@@ -21,6 +21,8 @@ Install setup dependencies:
 # cd RescueBox/
 poetry install
 ```
+this src is tested on windows. pyproject.toml may need updates on mac/linux
+
 
 Run RescueBox API for use with Desktop UI:
 
@@ -28,8 +30,9 @@ Run RescueBox API for use with Desktop UI:
 # cd RescueBox/
 ./run_server
 ```
+Run rescuebox-Autoui: by browing http://localhost:8000/ , this UI is useful in dev mode only.
 
-Run rescuebox-UI : 
+Run rescuebox-UI for customer experience : 
 
 Install RescueBox Desktop [desktop](https://github.com/UMass-Rescue/RescueBox/tree/main/RescueBox-Desktop)
  and  follow the readme to start the Desktop. refer  these [screenshots](https://umass-my.sharepoint.com/:b:/r/personal/jaikumar_umass_edu/Documents/rescuebox-2.0.pdf?csf=1&web=1&e=2DenX2)
