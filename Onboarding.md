@@ -35,6 +35,6 @@ Run rescuebox-Autoui: by browing http://localhost:8000/ , this UI is useful in d
 Run rescuebox-UI for customer experience : 
 
 Install RescueBox Desktop [desktop](https://github.com/UMass-Rescue/RescueBox/tree/main/RescueBox-Desktop)
- and  follow the readme to start the Desktop. refer  these [screenshots](https://umass-my.sharepoint.com/:b:/r/personal/jaikumar_umass_edu/Documents/rescuebox-2.0.pdf?csf=1&web=1&e=2DenX2)
+ and  follow the readme to start the Desktop. refer  these [docs/screenshots](https://umass-my.sharepoint.com/:u:/r/personal/jaikumar_umass_edu/Documents/RescueBox-Desktop%20Setup%202.1.0.zip?csf=1&web=1&e=D3zwED)
 
 
