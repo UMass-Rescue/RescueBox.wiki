@@ -15,15 +15,15 @@ to build the backend server.
 [rescuebox frontend](https://github.com/UMass-Rescue/RescueBox/blob/main/RescueBox-Desktop/README.md) gives and overview of the frontend and how to run in a developer/test environment
 
 ```
-# Instead of building, to run the backend server for developement purpose 
+## Instead of building, to run the backend server for developement purpose 
 ./run_server , this will run the python server assuming this repo is checked out and pre-reqs installed.
 
 ```
 
 Then visit `http://localhost:8000/` to interact with the Rest-Interface.
 
-### Building the static assets for developer UI ( autoui ) . 
-### this is different than the production frontend in the  electron based app in RescueBox-Desktop
+#### Building the static assets for developer UI ( autoui ) . 
+#### this UI is different than the production electron based app in RescueBox-Desktop, use it for quick development work to test
 
 AutoUI uses [Vite](https://vitejs.dev/) to build the static assets. To build the assets, run:
 
