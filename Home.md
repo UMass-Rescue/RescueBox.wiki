@@ -6,6 +6,9 @@ This project is licensed under the MIT License. See the LICENSE file for details
 
 Special thanks to Brian Levine.
 
+## Issues
+Open any [issue](https://github.com/UMass-Rescue/RescueBox/issues) you feel is imporant here.
+
 ## Contact
 
 Brian Levine
