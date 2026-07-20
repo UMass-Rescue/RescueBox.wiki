@@ -41,12 +41,12 @@ Install RescueBox Desktop [desktop](https://github.com/UMass-Rescue/RescueBox/tr
 
 ## Project Overview
 
-RescueBox is an application with a plugin-based architecture. It is designed to be extensible, allowing for the addition of new functionalities through plugins. The backend of the application is built with Python, utilizing the `typer` library to create a user-friendly and powerful command-line experience and fastapi for rest-api programmatic experience as well. There is developer UI "autoui" for quick tests and a production use UI frontend based on electron react framework.
+RescueBox is an application with a plugin-based architecture. It is designed to be extensible, allowing for the addition of new functionalities through plugins. The backend of the application is built with Python, utilizing the `typer` library to create a user-friendly and powerful command-line experience and fastapi for rest-api programmatic experience as well. There is developer UI "autoui" for quick tests and a production use UI frontend based on python nicegui framework.
 
 ## Technical Details
 
 *   **Programming Language:** Python
-*   **Framework:** `fastapi, typer, elecrtron`
+*   **Framework:** `fastapi, typer, nicegui`
 *   **Package Management:** `poetry npm`
 *   **Main Backend Entry Point:** `rescuebox.main:app`
 
@@ -128,13 +128,7 @@ The `validation_exception_handler` function in this file is a global exception h
 
 ## Frontend
 
-The RescueBox project also includes a desktop application, `RescueBox-Desktop`. This is an Electron application built with the following technologies:
-
-*   **Framework:** React
-*   **Language:** TypeScript
-*   **Bundler:** Webpack
-*   **UI Components:** Radix UI, shadcn/ui
-*   **Styling:** Tailwind CSS
+The RescueBox project also includes a UI frontend. This is a python nicegui application for a browser based UI experience:
 
 This application provides a graphical user interface for interacting with the RescueBox plugins and viewing the results of their analyses.
 
