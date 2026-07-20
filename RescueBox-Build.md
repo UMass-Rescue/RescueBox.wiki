@@ -2,7 +2,7 @@
 
 #### RescueBox is a set of tools for law enforcement to assist with investigations.  
 #### RescueBox backend is a set of plugins that implement a cli and a rest api to interface.
-#### RescueBox-Desktop is the frontend electon app UI to interact with the plugins running in the backend.
+#### RescueBox frontend python nicegui UI to interact with the plugins running in the backend.
 #### Autoui is a developer only frontend for quick execution to assist in testing plugins.
 
 #### Build steps
@@ -11,17 +11,48 @@ See the RescueBox [README_EXE](https://github.com/UMass-Rescue/RescueBox/blob/ma
 
 [rescuebox backend](https://github.com/UMass-Rescue/RescueBox/blob/main/rescuebox.spec) is a pyinstaller spec to build the backend server. [readme](https://github.com/UMass-Rescue/RescueBox/blob/main/README_EXE.txt)
 
-[rescuebox frontend](https://github.com/UMass-Rescue/RescueBox/blob/main/RescueBox-Desktop/README.md) gives and overview of the frontend and how to run in a developer/test environment
+[rescuebox frontend](https://github.com/UMass-Rescue/RescueBox/blob/main/frontend/docs/README.md) gives and overview of the frontend and how to run in a developer/test environment
+
+[src-tauri builder](https://v2.tauri.app/start/) is used to build windows version. [windows build](https://github.com/UMass-Rescue/RescueBox/blob/main/src-tauri/run.txt) gives the broad steps to setup 
+
+[build configure](https://github.com/UMass-Rescue/RescueBox/blob/main/src-tauri/tauri.conf.json)
+
+[main](https://github.com/UMass-Rescue/RescueBox/blob/main/src-tauri/src/main.rs) runtime code to unzip models and copy them to destination, run pre-reqs like ollama , postgres and winFsp , then detect Cuda /Cudnn nvidia gpu libraries and add to path , start the postgres , recuebox front and backend.
+
+note: code-sign is done currently with a self signed certificate and windows signtool.exe
 
 ```
-## Instead of building, to run the backend server for developement purpose 
-./run_server , this will run the python server assuming this repo is checked out and pre-reqs installed.
+cd src-tauri
+cargo tauri build --bundles msi --config tauri.conf.json
+
+if all goes well , pyinstaller build for frontend and backend , code-sign the executables , compile src-tauri main.rs  is performed and a RescueBox_3.1.0_x64_en-US.msi is produced in **src-tauri\target\release\bundle\msi**
+
+manually package three zip files : 
+1 pre-reqs_3.1.zip contains OllamaSetup.exe , postgress.zip postgreSQL-18 with start and stop scripts , winfsp.msi installer
+
+2 ollama_models_3.1.zip contains the ollams\.models zip with the rescuebox models used ( moondream:latest , ibm/granite4.1:3b, gemma3:1b, gemma3:4b)
+
+3 onnx_models_3.1.zip contains onnx / huggingface model files
+deepfake_detection
+face_detection_recognition
+image_embeddings
+image_similarity
+image_summary
+src ( age_and_gender_detection )
+text_embeddings
+text_summary
+whisper-models - download from huggingface
 
 ```
 
-Then visit `http://localhost:8000/` to interact with the Rest-Interface.
+[mac](https://github.com/UMass-Rescue/RescueBox/tree/main/install/mac) simple script to install docker, ollama , postgres pre-reqs and start the rescuebox servers.
+ 
+```
+## On windows backend.spec and frontend.spec are used to build windows pyinstaller python executable. A single exe and dir is packaged that is used to start the rescuebox frontend and backend server. the src-tauri config automates these steps.
 
-#### Building the static assets for developer UI ( autoui ) . 
+```
+
+#### Building the static assets for developer UI ( autoui backend developer UI ) . 
 #### this UI is different than the production electron based app in RescueBox-Desktop, use it for quick development work to test
 
 AutoUI uses [Vite](https://vitejs.dev/) to build the static assets. To build the assets, run:
