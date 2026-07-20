@@ -22,6 +22,11 @@ See the RescueBox [README_EXE](https://github.com/UMass-Rescue/RescueBox/blob/ma
 note: code-sign is done currently with a self signed certificate and windows signtool.exe
 
 ```
+## On windows backend.spec and frontend.spec are used to build windows pyinstaller python executable. A single exe and dir is packaged that is used to start the rescuebox frontend and backend server. the src-tauri config automates these steps.
+
+```
+
+```
 cd src-tauri
 cargo tauri build --bundles msi --config tauri.conf.json
 
@@ -51,11 +56,7 @@ whisper-models - download from huggingface
  screenshot pdf
 
 [mac](https://github.com/UMass-Rescue/RescueBox/tree/main/install/mac) simple script to install docker, ollama , postgres pre-reqs and start the rescuebox servers.
- 
-```
-## On windows backend.spec and frontend.spec are used to build windows pyinstaller python executable. A single exe and dir is packaged that is used to start the rescuebox frontend and backend server. the src-tauri config automates these steps.
 
-```
 
 #### Building the static assets for developer UI ( autoui backend developer UI ) . 
 #### this UI is different than the production electron based app in RescueBox-Desktop, use it for quick development work to test
