@@ -10,8 +10,8 @@
 See the RescueBox [README_EXE](https://github.com/UMass-Rescue/RescueBox/blob/main/README_EXE.txt) for instructions on how to build the backend fastapi server (#1) and the frontend rescuebox-desktop(#2). 
 
 [rescuebox backend](https://github.com/UMass-Rescue/RescueBox/blob/main/backend.spec) is a pyinstaller spec to build the backend server. [readme](https://github.com/UMass-Rescue/RescueBox/blob/main/README_EXE.txt)
-[rescuebox frontend](https://github.com/UMass-Rescue/RescueBox/blob/main/frontend.spec)
 
+[rescuebox frontend](https://github.com/UMass-Rescue/RescueBox/blob/main/frontend.spec)
 
 [rescuebox frontend](https://github.com/UMass-Rescue/RescueBox/blob/main/frontend/docs/README.md) gives and overview of the frontend and how to run in a developer/test environment
 
