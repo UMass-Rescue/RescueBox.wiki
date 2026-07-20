@@ -15,7 +15,7 @@ See the RescueBox [README_EXE](https://github.com/UMass-Rescue/RescueBox/blob/ma
 
 [src-tauri builder](https://v2.tauri.app/start/) is used to build windows version. [windows build](https://github.com/UMass-Rescue/RescueBox/blob/main/src-tauri/run.txt) gives the broad steps to setup 
 
-[build configure](https://github.com/UMass-Rescue/RescueBox/blob/main/src-tauri/tauri.conf.json)
+[build configure](https://github.com/UMass-Rescue/RescueBox/blob/main/src-tauri/tauri.conf.json) is the src-tauri configuration json that defines product name , version , msi installer using wix details , icon information , location of pyinstaller outputs and demo files to package.
 
 [main](https://github.com/UMass-Rescue/RescueBox/blob/main/src-tauri/src/main.rs) runtime code to unzip models and copy them to destination, run pre-reqs like ollama , postgres and winFsp , then detect Cuda /Cudnn nvidia gpu libraries and add to path , start the postgres , recuebox front and backend.
 
