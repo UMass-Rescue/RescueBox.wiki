@@ -43,6 +43,11 @@ text_embeddings
 text_summary
 whisper-models - download from huggingface
 
+4 the src-tauri output RescueBox_3.1.0_x64_en-US.msi along with these three zip files make up the Rescuebox 3.1 installer. 
+ refer [readme](https://github.com/UMass-Rescue/RescueBox/blob/installer_revisions_3.1/README.md) that details user install steps.
+ refer [screenshots](https://github.com/UMass-Rescue/RescueBox/blob/installer_revisions_3.1/help/install%20Rescuebox%20on%20windows%2011%20with%20Nvidia%20GPU%20Screenshots.pdf)
+ screenshot pdf
+
 ```
 
 [mac](https://github.com/UMass-Rescue/RescueBox/tree/main/install/mac) simple script to install docker, ollama , postgres pre-reqs and start the rescuebox servers.
