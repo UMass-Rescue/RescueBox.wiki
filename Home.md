@@ -1,3 +1,5 @@
+Overview of Rescuebox Usage [rescuebox]()
+
 Please refer to the CONTRIBUTING.md file for more information on how to contribute to this project.
 
 Documentation is available on the [Wiki](https://github.com/UMass-Rescue/RescueBox/wiki)
