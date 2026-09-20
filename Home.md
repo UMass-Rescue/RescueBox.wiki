@@ -1,13 +1,13 @@
-Overview of Rescuebox
+# Overview of Rescuebox
 
 
-## RescueBox is a AI/ML digital-forensics application. 
+### RescueBox is a AI/ML digital-forensics application. 
 
 It is intended for investigators who have a directory of evidence—images, audio, PDFs, text files, and want to run AI/ML analysis. 
 
 This is done local without uploading that evidence to a cloud service.
 
-## Sample forensics analysis:
+### Sample forensics analysis plugins:
 
 “Transcribe every audio recording in this directory.”
 
