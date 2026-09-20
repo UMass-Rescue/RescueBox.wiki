@@ -6,6 +6,7 @@ pip install poetry
 ```
 
 Ollama is required to run AI tools. See [Ollama installation guide](https://ollama.com/).
+
 Some of the plugns have pre-reqs like UFDR-Mounter needs Winfsp installed.
 
 Postgres is required to persist embeddings.
@@ -27,8 +28,11 @@ Install python dependencies:
 # cd RescueBox/
 poetry install
 ```
+
 refer **install** folder scripts to help deploy pre-reqs like Ollama , Postgres.
+
 must for gpu  windows/linux: cuda/cudnn
+
 refer **startup** folder scripts to configure and start the pre-reqs.
 
 Run RescueBox API for use with Desktop UI:
@@ -37,6 +41,7 @@ Run RescueBox API for use with Desktop UI:
 # cd RescueBox/
 poetry run python -m rb.api.main 
 ```
+
 Run rescuebox-Autoui: by browing http://localhost:8000/ , this UI is useful in dev mode only.
 
 Run rescuebox-UI for customer experience : 
