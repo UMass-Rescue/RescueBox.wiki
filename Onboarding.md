@@ -1,4 +1,4 @@
-Python 3.11+ is required. Poetry is used to manage dependencies and tasks.
+Python 3.11+ is required. Poetry is used to manage python dependencies.
 
 ```bash
 install pre-reqs
@@ -8,7 +8,13 @@ pip install poetry
 Ollama is required to run AI tools. See [Ollama installation guide](https://ollama.com/).
 Some of the plugns have pre-reqs like UFDR-Mounter needs Winfsp installed.
 
-## Setup
+Postgres is required to persist embeddings.
+
+Many plugins use onnx models. these are large and hence saved to onedrive
+
+INSTALL.md gives windows customer install steps for pre built release rescuebox.
+
+## Developer Setup
 
 Clone the repo:
 
@@ -16,26 +22,30 @@ Clone the repo:
 git clone https://github.com/UMass-Rescue/RescueBox.git
 ```
 
-Install setup dependencies:
+Install python dependencies:
 ```bash
 # cd RescueBox/
 poetry install
 ```
-this src is tested on windows. pyproject.toml may need updates on mac/linux
-
+refer **install** folder scripts to help deploy pre-reqs like Ollama , Postgres.
+must for gpu  windows/linux: cuda/cudnn
+refer **startup** folder scripts to configure and start the pre-reqs.
 
 Run RescueBox API for use with Desktop UI:
 
 ```bash
 # cd RescueBox/
-./run_server
+poetry run python -m rb.api.main 
 ```
 Run rescuebox-Autoui: by browing http://localhost:8000/ , this UI is useful in dev mode only.
 
 Run rescuebox-UI for customer experience : 
 
-Install RescueBox Desktop [desktop](https://github.com/UMass-Rescue/RescueBox/tree/main/RescueBox-Desktop)
- and  follow the readme to start the Desktop. refer  these [docs/screenshots](https://umass-my.sharepoint.com/:u:/r/personal/jaikumar_umass_edu/Documents/RescueBox-Desktop%20Setup%202.1.0.zip?csf=1&web=1&e=D3zwED)
+```bash
+# cd RescueBox/
+poetry run python frontend/main.py
+```
+Use rescuebox-ui: by browing http://localhost:8080/ .
 
 ## Architecture
 
